@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calcify | Smart Maths</title>
+
+<style>
+body{
+    margin:0;
+    font-family:system-ui, Arial;
+    background:#0f172a;
+    color:white;
+}
+
+/* WELCOME */
+#welcome{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+#welcome h1{
+    font-size:44px;
+    margin-bottom:10px;
+}
+
+#welcome p{
+    opacity:0.8;
+}
+
+#welcome button{
+    margin-top:25px;
+    padding:14px 40px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:#22c55e;
+    color:black;
+}
+
+/* DASHBOARD */
+#dashboard{
+    display:none;
+    min-height:100vh;
+}
+
+/* TOP BAR */
+.top{
+    padding:15px;
+    background:#020617;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.top span{
+    background:#22c55e;
+    color:black;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:13px;
+}
+
+/* GRID MENU */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    padding:20px;
+}
+
+.box{
+    background:#020617;
+    border-radius:15px;
+    padding:25px 10px;
+    text-align:center;
+    font-size:14px;
+}
+
+.box div{
+    font-size:32px;
+    margin-bottom:8px;
+}
+
+/* SOLVER */
+.solver{
+    padding:20px;
+}
+
+.solver input{
+    width:100%;
+    padding:14px;
+    font-size:18px;
+    margin-bottom:10px;
+    border-radius:10px;
+    border:none;
+}
+
+.solver button{
+    width:100%;
+    padding:14px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:#22c55e;
+    color:black;
+}
+
+.card{
+    background:#020617;
+    padding:12px;
+    margin-top:12px;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME SCREEN -->
+<div id="welcome">
+    <h1>Calcify</h1>
+    <p>Think • Solve • Learn</p>
+    <button onclick="enter()">Start Solving</button>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+
+<div class="top">
+    <h2>Calcify</h2>
+    <span>Login</span>
+</div>
+
+<div class="grid">
+    <div class="box"><div>📷</div>Scan</div>
+    <div class="box"><div>🧮</div>Calculate</div>
+    <div class="box"><div>📘</div>Learn</div>
+    <div class="box"><div>📜</div>History</div>
+    <div class="box"><div>🎯</div>Exam</div>
+    <div class="box"><div>⚙️</div>Settings</div>
+</div>
+
+<div class="solver">
+    <input id="x" type="number" placeholder="Number 1">
+    <input id="y" type="number" placeholder="Number 2">
+
+    <button onclick="calc()">Multiply</button>
+
+    <div class="card" id="out"></div>
+    <div class="card" id="step"></div>
+</div>
+
+</div>
+
+<script>
+function enter(){
+    document.getElementById("welcome").style.display="none";
+    document.getElementById("dashboard").style.display="block";
+}
+
+function calc(){
+    let x=document.getElementById("x").value;
+    let y=document.getElementById("y").value;
+
+    if(x==""||y==""){
+        alert("Enter numbers");
+        return;
+    }
+
+    let r=x*y;
+    document.getElementById("out").innerHTML="<b>Answer:</b> "+r;
+    document.getElementById("step").innerHTML=
+        "<b>Steps:</b><br>"+x+" × "+y+" = "+r;
+}
+</script>
+
+</body>
+</html>
